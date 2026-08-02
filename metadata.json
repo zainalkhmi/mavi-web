@@ -1,0 +1,6 @@
+{
+  "name": "MIKADATA - Pelatihan Efisiensi Kerja & Produktivitas AI Karyawan",
+  "description": "Platform Pelatihan Terapan AI untuk Akselerasi Efisiensi Karyawan Manufaktur, Perbankan, dan Perkantoran Modern MIKADATA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

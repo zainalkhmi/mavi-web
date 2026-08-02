@@ -1,0 +1,118 @@
+import React from 'react';
+import { Code2, MapPin, Phone, Mail, ShieldCheck, Heart } from 'lucide-react';
+
+interface FooterProps {
+  setActiveTab: (tab: 'home' | 'programs' | 'isa' | 'register') => void;
+  onOpenRegister: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenRegister }) => {
+  return (
+    <footer className="bg-white text-slate-600 text-xs border-t border-slate-200 pt-16 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          
+          {/* Brand Col */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="flex items-center space-x-3 cursor-pointer" onClick={() => setActiveTab('home')}>
+              <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center font-black text-white shadow-sm">
+                <Code2 className="w-5 h-5" />
+              </div>
+              <span className="text-xl font-black text-slate-900 tracking-tight">MIKA<span className="text-red-600">DATA</span></span>
+            </div>
+
+            <p className="text-slate-600 leading-relaxed max-w-sm">
+              MIKADATA adalah penyedia bootcamp pemograman terdepan di Indonesia. Mengubah ribuan calon pengembang menjadi Software Engineer berstandar industri dengan garansi penyaluran kerja.
+            </p>
+
+            <div className="flex items-center space-x-2 text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg w-fit text-xs font-semibold">
+              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <span>Terakreditasi Kemenristekdikti & Mitra Kadin</span>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Program Utama</h4>
+            <ul className="space-y-2">
+              <li>
+                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors">
+                  Fullstack JavaScript Immersive
+                </button>
+              </li>
+              <li>
+                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors">
+                  Data Science & AI Engineering
+                </button>
+              </li>
+              <li>
+                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors">
+                  DevOps & Cloud Infrastructure
+                </button>
+              </li>
+              <li>
+                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors">
+                  Front-End React & Next.js
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Financing & Portal */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Skema Bayar & Siswa</h4>
+            <ul className="space-y-2">
+              <li>
+                <button onClick={() => setActiveTab('isa')} className="hover:text-red-600 transition-colors">
+                  Pay After Placement (ISA)
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onOpenRegister()} className="hover:text-red-600 transition-colors">
+                  Pendaftaran Batch Baru
+                </button>
+              </li>
+              <li>
+                <a href="#isa" className="hover:text-red-600 transition-colors">
+                  Kalkulator Simulasi ISA
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Campus Locations */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Lokasi Kampus</h4>
+            <div className="space-y-2 text-slate-600">
+              <div className="flex items-start space-x-2">
+                <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <span>Kampus Kebayoran Lama, Jakarta Selatan</span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <span>Kampus BSD Green Office Park, Tangerang</span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <Phone className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>Admissions: (021) 2277-7888</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Bottom copyright */}
+        <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-[11px]">
+          <p>© {new Date().getFullYear()} PT Mikadata Teknologi Indonesia. Hak Cipta Dilindungi Undang-Undang.</p>
+          <p className="flex items-center space-x-1">
+            <span>Dibuat dengan</span>
+            <Heart className="w-3.5 h-3.5 text-red-600 fill-red-600" />
+            <span>untuk talenta digital Indonesia</span>
+          </p>
+        </div>
+
+      </div>
+    </footer>
+  );
+};
