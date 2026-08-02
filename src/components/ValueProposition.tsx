@@ -51,7 +51,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ onOpenRegist
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-4 h-4 text-red-600" />
-            <span>01 // MIKADATA VALUE PROPOSITION</span>
+            <span>MIKADATA VALUE PROPOSITION</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Keunggulan Pelatihan Efisiensi Kerja Karyawan Berbasis AI

@@ -2,7 +2,7 @@ import React from 'react';
 import { Code2, MapPin, Phone, Mail, ShieldCheck, Heart } from 'lucide-react';
 
 interface FooterProps {
-  setActiveTab: (tab: 'home' | 'programs' | 'isa' | 'register') => void;
+  setActiveTab: (tab: 'home' | 'programs' | 'workshop' | 'roi' | 'trainer' | 'isa') => void;
   onOpenRegister: () => void;
   onOpenContact?: () => void;
 }
@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenRegister, on
             </div>
 
             <p className="text-slate-600 leading-relaxed max-w-sm">
-              MIKADATA adalah penyedia bootcamp pemograman terdepan di Indonesia. Mengubah ribuan calon pengembang menjadi Software Engineer berstandar industri dengan garansi penyaluran kerja.
+              <strong>PT Mikadata Indonesia</strong> adalah penyedia solusi AI terpadu: <strong className="text-slate-900">MAVI-Core Platform</strong> (Solusi AI-Driven Manufaktur & Quality Control) dan <strong className="text-slate-900">Program AI Training</strong> untuk efisiensi kerja karyawan.
             </p>
 
             <div className="flex items-center space-x-2 text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg w-fit text-xs font-semibold">
@@ -35,26 +35,32 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenRegister, on
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Program Utama</h4>
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Produk & Layanan Utama</h4>
             <ul className="space-y-2">
               <li>
-                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors">
-                  Fullstack JavaScript Immersive
+                <a 
+                  href="https://mavi-core.vercel.app" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="font-bold text-red-600 hover:text-red-700 transition-colors flex items-center space-x-1"
+                >
+                  <span>MAVI-Core Platform</span>
+                  <span className="text-[10px] bg-red-100 text-red-700 px-1.5 py-0.2 rounded uppercase">Produk AI</span>
+                </a>
+              </li>
+              <li>
+                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors text-left">
+                  AI Training Manufaktur & Quality Control
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors">
-                  Data Science & AI Engineering
+                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors text-left">
+                  AI Training Perbankan & OJK Risk
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors">
-                  DevOps & Cloud Infrastructure
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors">
-                  Front-End React & Next.js
+                <button onClick={() => setActiveTab('programs')} className="hover:text-red-600 transition-colors text-left">
+                  AI Training Otomasi Dokumen Perkantoran
                 </button>
               </li>
             </ul>

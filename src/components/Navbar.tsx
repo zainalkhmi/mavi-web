@@ -5,17 +5,20 @@ import {
   Code2, 
   Calculator, 
   UserCheck, 
+  Briefcase,
   Menu, 
   X, 
   ChevronRight,
   BookOpenCheck,
   Bot,
-  Phone
+  Phone,
+  Cpu,
+  ExternalLink
 } from 'lucide-react';
 
 interface NavbarProps {
-  activeTab: 'home' | 'programs' | 'isa' | 'register';
-  setActiveTab: (tab: 'home' | 'programs' | 'isa' | 'register') => void;
+  activeTab: 'home' | 'programs' | 'workshop' | 'roi' | 'trainer' | 'isa';
+  setActiveTab: (tab: 'home' | 'programs' | 'workshop' | 'roi' | 'trainer' | 'isa') => void;
   onOpenRegister: (programId?: string) => void;
   onOpenAiAdvisor: () => void;
   onOpenContact: () => void;
@@ -37,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           
           {/* Logo & Brand */}
           <div 
-            className="flex items-center space-x-3 cursor-pointer group"
+            className="flex items-center space-x-3 cursor-pointer group shrink-0"
             onClick={() => setActiveTab('home')}
           >
             <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center font-bold text-white shadow-sm group-hover:bg-red-700 transition-colors">
@@ -52,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+          <nav className="hidden md:flex items-center space-x-4 lg:space-x-5 text-xs lg:text-sm font-medium">
             <button
               onClick={() => setActiveTab('home')}
               className={`h-16 flex items-center transition-colors ${
@@ -66,41 +69,66 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => setActiveTab('programs')}
-              className={`h-16 flex items-center transition-colors ${
+              className={`h-16 flex items-center space-x-1 transition-colors ${
                 activeTab === 'programs' 
                   ? 'text-red-600 border-b-2 border-red-600 font-bold' 
                   : 'text-slate-600 hover:text-red-600'
               }`}
             >
-              Program Bootcamp
+              <GraduationCap className="w-4 h-4 text-red-600 shrink-0" />
+              <span>AI Training</span>
             </button>
 
             <button
-              onClick={() => setActiveTab('isa')}
-              className={`h-16 flex items-center space-x-1.5 transition-colors ${
-                activeTab === 'isa' 
+              onClick={() => setActiveTab('workshop')}
+              className={`h-16 flex items-center space-x-1 transition-colors ${
+                activeTab === 'workshop' 
                   ? 'text-red-600 border-b-2 border-red-600 font-bold' 
                   : 'text-slate-600 hover:text-red-600'
               }`}
             >
-              <Calculator className="w-4 h-4 text-emerald-600" />
-              <span>Pay After Placement (ISA)</span>
+              <Briefcase className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>Workshop</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('roi')}
+              className={`h-16 flex items-center space-x-1 transition-colors ${
+                activeTab === 'roi' 
+                  ? 'text-red-600 border-b-2 border-red-600 font-bold' 
+                  : 'text-slate-600 hover:text-red-600'
+              }`}
+            >
+              <Calculator className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>ROI Calculator</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('trainer')}
+              className={`h-16 flex items-center space-x-1 transition-colors ${
+                activeTab === 'trainer' 
+                  ? 'text-red-600 border-b-2 border-red-600 font-bold' 
+                  : 'text-slate-600 hover:text-red-600'
+              }`}
+            >
+              <UserCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+              <span>Trainer</span>
             </button>
 
             <button
               onClick={onOpenContact}
-              className="h-16 flex items-center space-x-1.5 text-slate-600 hover:text-red-600 font-medium transition-colors"
+              className="h-16 flex items-center space-x-1 text-slate-600 hover:text-red-600 font-medium transition-colors"
             >
-              <Phone className="w-4 h-4 text-red-600" />
+              <Phone className="w-4 h-4 text-red-600 shrink-0" />
               <span>Kontak</span>
             </button>
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden lg:flex items-center space-x-3">
+          <div className="hidden xl:flex items-center space-x-2.5">
             <button
               onClick={onOpenAiAdvisor}
-              className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center space-x-1.5 transition-colors"
+              className="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center space-x-1.5 transition-colors"
             >
               <Bot className="w-4 h-4 text-indigo-600" />
               <span>Tanya Aira AI</span>
@@ -108,9 +136,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => onOpenRegister()}
-              className="px-4 py-2 rounded-lg text-sm font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm flex items-center space-x-1.5 transition-colors"
+              className="px-3.5 py-2 rounded-lg text-xs lg:text-sm font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm flex items-center space-x-1 transition-colors"
             >
-              <span>Daftar Bootcamp</span>
+              <span>Daftar Training</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -136,25 +164,40 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
           <button
             onClick={() => { setActiveTab('home'); setMobileMenuOpen(false); }}
-            className="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium ${activeTab === 'home' ? 'bg-red-50 text-red-600 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}
           >
             Beranda
           </button>
           <button
             onClick={() => { setActiveTab('programs'); setMobileMenuOpen(false); }}
-            className="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2 ${activeTab === 'programs' ? 'bg-red-50 text-red-600 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}
           >
-            Program Bootcamp
+            <GraduationCap className="w-4 h-4 text-red-600" />
+            <span>AI Training & Corporate Upskilling</span>
           </button>
           <button
-            onClick={() => { setActiveTab('isa'); setMobileMenuOpen(false); }}
-            className="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center justify-between"
+            onClick={() => { setActiveTab('workshop'); setMobileMenuOpen(false); }}
+            className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2 ${activeTab === 'workshop' ? 'bg-red-50 text-red-600 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}
           >
-            <span>Pay After Placement (ISA)</span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">0% Bayar Awal</span>
+            <Briefcase className="w-4 h-4 text-amber-600" />
+            <span>Workshop</span>
+          </button>
+          <button
+            onClick={() => { setActiveTab('roi'); setMobileMenuOpen(false); }}
+            className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2 ${activeTab === 'roi' ? 'bg-red-50 text-red-600 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}
+          >
+            <Calculator className="w-4 h-4 text-emerald-600" />
+            <span>ROI Calculator</span>
+          </button>
+          <button
+            onClick={() => { setActiveTab('trainer'); setMobileMenuOpen(false); }}
+            className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2 ${activeTab === 'trainer' ? 'bg-red-50 text-red-600 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}
+          >
+            <UserCheck className="w-4 h-4 text-indigo-600" />
+            <span>Trainer Utama</span>
           </button>
           <button
             onClick={() => { onOpenContact(); setMobileMenuOpen(false); }}
@@ -169,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => { onOpenRegister(); setMobileMenuOpen(false); }}
               className="w-full py-2.5 rounded-lg text-center font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm"
             >
-              Daftar Bootcamp Sekarang
+              Daftar Training Sekarang
             </button>
           </div>
         </div>
@@ -177,3 +220,4 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
   );
 };
+

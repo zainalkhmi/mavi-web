@@ -1,16 +1,10 @@
 import React from 'react';
 import { 
   Award, 
-  CheckCircle2, 
   Sparkles, 
   ExternalLink,
-  Code2,
-  Cpu,
-  GraduationCap,
   Linkedin,
   ShieldCheck,
-  Building2,
-  Clock,
   Check
 } from 'lucide-react';
 import hendroImage from '../assets/images/regenerated_image_1785636823502.png';
@@ -29,33 +23,6 @@ export const GoogleFacilitators: React.FC = () => {
       'Facilitator AI di PT BPR Mandiri Artha Abadi - Semarang.'
     ]
   };
-
-  const supportingFacilitators = [
-    {
-      name: 'Rian Hidayat, M.Kom.',
-      role: 'Industrial AI & Automation Lead',
-      certifications: ['Google Certified Professional Machine Learning Engineer', 'TensorFlow Certified Developer'],
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-      experience: '10+ Tahun di AI Manufaktur & Industrial IoT',
-      quote: 'Fokus kami adalah mengimplementasikan AI untuk peningkatan efisiensi kerja harian karyawan dan penghematan jam kerja operasional.'
-    },
-    {
-      name: 'Siti Aminah, M.T.',
-      role: 'Banking AI Risk & Efficiency Specialist',
-      certifications: ['Google Certified Professional Data Engineer', 'AWS Certified Machine Learning Specialty'],
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
-      experience: '8+ Tahun di AI Fraud & Banking Operations',
-      quote: 'AI membantu staf perbankan menganalisis risiko kredit dan pencegahan fraud secara cepat dan memenuhi kepatuhan audit OJK.'
-    },
-    {
-      name: 'Andi Pratama, S.T.',
-      role: 'Enterprise Office AI Automation Specialist',
-      certifications: ['Google Cloud Certified Professional Cloud Architect', 'LangChain Certified AI Developer'],
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
-      experience: '9+ Tahun di Office Automation & Document AI',
-      quote: 'Otomasi dokumen dan AI agent di perkantoran memangkas tugas rutin administrasi karyawan hingga 60%.'
-    }
-  ];
 
   return (
     <section className="py-16 bg-slate-50 text-slate-900 border-b border-slate-200 relative" id="facilitators">
@@ -76,7 +43,7 @@ export const GoogleFacilitators: React.FC = () => {
         </div>
 
         {/* Featured Trainer Card - HENDRO JULIANTO */}
-        <div className="mb-12 bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-lg relative overflow-hidden">
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-lg relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/5 rounded-full blur-3xl pointer-events-none"></div>
           
           <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 relative z-10">
@@ -148,52 +115,7 @@ export const GoogleFacilitators: React.FC = () => {
           </div>
         </div>
 
-        {/* Supporting Instructors */}
-        <div className="space-y-4">
-          <h3 className="text-lg font-bold text-slate-900 text-center sm:text-left">Tim Instruktur Praktisi Sektor Industry</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {supportingFacilitators.map((fac, idx) => (
-              <div 
-                key={idx}
-                className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-3">
-                    <img 
-                      src={fac.avatar} 
-                      alt={fac.name} 
-                      className="w-12 h-12 rounded-xl object-cover border border-slate-200"
-                    />
-                    <div>
-                      <h4 className="text-sm font-bold text-slate-900">{fac.name}</h4>
-                      <p className="text-xs font-semibold text-red-600">{fac.role}</p>
-                      <span className="text-[10px] text-slate-500 font-medium block">{fac.experience}</span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1 pt-1">
-                    {fac.certifications.map((cert, cIdx) => (
-                      <div 
-                        key={cIdx} 
-                        className="flex items-center space-x-1.5 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-[11px] font-medium text-slate-700"
-                      >
-                        <Sparkles className="w-3 h-3 text-amber-500 shrink-0" />
-                        <span className="truncate">{cert}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <p className="text-xs text-slate-600 italic bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                    "{fac.quote}"
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
       </div>
     </section>
   );
 };
-

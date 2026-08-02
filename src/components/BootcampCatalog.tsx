@@ -44,9 +44,6 @@ export const BootcampCatalog: React.FC<BootcampCatalogProps> = ({ onOpenRegister
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
-          <span className="text-xs font-bold text-red-600 bg-red-50 border border-red-100 px-3.5 py-1.5 rounded-full uppercase tracking-wider">
-            02 // SPECIALIZED AI WORKPLACE EFFICIENCY TRACKS
-          </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Pilih Jalur Pelatihan Efisiensi Kerja AI Sesuai Sektor
           </h2>

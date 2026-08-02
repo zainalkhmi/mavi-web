@@ -13,7 +13,8 @@ import {
   Bot,
   Factory,
   Landmark,
-  Briefcase
+  Briefcase,
+  ExternalLink
 } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -36,20 +37,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Left Column - Main Copy & CTAs */}
           <div className="lg:col-span-7 space-y-8">
             
-            {/* Efficiency Badge */}
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-100 text-red-700 text-xs font-bold tracking-wide">
-              <Zap className="w-4 h-4 text-red-600" />
-              <span>Program Upskilling & Efisiensi Kerja Karyawan Berbasis AI #1</span>
+            {/* Company 2 Services Badge Header */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold tracking-wide">
+                <Zap className="w-3.5 h-3.5 text-red-600" />
+                <span>PT Mikadata Indonesia: 2 Layanan Utama</span>
+              </div>
+              
+              <a
+                href="https://mavi-core.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors shadow-xs"
+              >
+                <Cpu className="w-3.5 h-3.5 text-red-400" />
+                <span>Produk MAVI-Core Platform</span>
+                <ExternalLink className="w-3 h-3 text-slate-400" />
+              </a>
             </div>
 
             {/* Main Title */}
             <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight text-slate-900 leading-[1.15]">
-              Akselerasi <span className="text-red-600">Efisiensi Kerja Karyawan</span> dengan Pelatihan AI Terapan
+              Solusi <span className="text-red-600">AI Platform & Training</span> untuk Akselerasi Industri
             </h1>
 
             {/* Subheading */}
             <p className="text-slate-600 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
-              Tujuan program MIKADATA bukan mencetak AI Engineer, melainkan meningkatkan <span className="text-slate-900 font-bold underline decoration-red-500/50">kemampuan dan efisiensi kerja karyawan</span>. Menguasai AI untuk menyelesaikan pekerjaan harian di <span className="text-slate-900 font-semibold">Manufaktur (Pabrik)</span>, <span className="text-slate-900 font-semibold">Perbankan</span>, dan <span className="text-slate-900 font-semibold">Otomasi Perkantoran</span> hingga 10x lebih cepat & presisi.
+              <strong>PT Mikadata Indonesia</strong> menghadirkan 2 pilar solusi utama: <strong className="text-slate-900">1. Platform Produk MAVI-Core</strong> (Solusi AI-Driven Manufaktur & Quality Control) dan <strong className="text-slate-900">2. Program AI Training</strong> untuk meningkatkan efisiensi kerja karyawan di sektor Manufaktur, Perbankan, & Perkantoran.
             </p>
 
             {/* Key Value Props */}
@@ -69,22 +83,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-3 pt-4">
+              <a
+                href="https://mavi-core.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3.5 rounded-lg font-bold text-sm bg-slate-900 hover:bg-slate-800 text-white shadow-md flex items-center justify-center space-x-2 transition-colors border border-slate-700"
+              >
+                <Cpu className="w-4 h-4 text-red-400" />
+                <span>Lihat Platform MAVI-Core</span>
+                <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+              </a>
+
               <button
                 onClick={() => onOpenRegister('ai-manufacture')}
-                className="px-6 py-3.5 rounded-lg font-bold text-sm bg-red-600 hover:bg-red-700 text-white shadow-sm flex items-center justify-center space-x-2.5 transition-colors"
+                className="px-5 py-3.5 rounded-lg font-bold text-sm bg-red-600 hover:bg-red-700 text-white shadow-sm flex items-center justify-center space-x-2 transition-colors"
               >
                 <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
-                <span>Daftar Pelatihan Efisiensi AI Karyawan</span>
+                <span>Daftar AI Training</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <button
                 onClick={onOpenIsaCalculator}
-                className="px-6 py-3.5 rounded-lg font-semibold text-sm bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 shadow-sm flex items-center justify-center space-x-2 transition-colors"
+                className="px-4 py-3.5 rounded-lg font-semibold text-xs bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 shadow-xs flex items-center justify-center space-x-1.5 transition-colors"
               >
-                <TrendingUp className="w-4 h-4 text-red-600" />
-                <span>Hitung Penghematan & ROI Jam Kerja</span>
+                <TrendingUp className="w-3.5 h-3.5 text-red-600" />
+                <span>ROI Calculator</span>
               </button>
             </div>
 

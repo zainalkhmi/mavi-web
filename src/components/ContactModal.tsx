@@ -50,38 +50,47 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in overflow-y-auto">
-      <div className="bg-white text-slate-900 rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 relative">
+    <div 
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in overflow-y-auto"
+    >
+      <div 
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white text-slate-900 rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden my-auto relative"
+      >
         
-        {/* Modal Header */}
-        <div className="bg-slate-900 text-white p-6 sm:p-8 relative">
-          <button 
-            onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
-            aria-label="Tutup"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          <div className="flex items-center space-x-3 mb-2">
-            <div className="p-2 rounded-lg bg-red-600 text-white">
-              <Building2 className="w-5 h-5" />
+        {/* Modal Header - Pinned at top */}
+        <div className="bg-slate-900 text-white p-5 sm:p-6 relative shrink-0 border-b border-slate-800 flex items-start justify-between">
+          <div>
+            <div className="flex items-center space-x-2 mb-2">
+              <div className="p-1.5 rounded-lg bg-red-600 text-white">
+                <Building2 className="w-4 h-4" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/80 border border-red-800/60 px-2.5 py-0.5 rounded-full">
+                Kontak Resmi
+              </span>
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/60 border border-red-800/50 px-2.5 py-0.5 rounded-full">
-              Kontak Resmi
-            </span>
+
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+              PT. Mikadata Indonesia
+            </h2>
+            <p className="text-slate-300 text-xs mt-1">
+              Hubungi tim admissions, partnership, & corporate training kami.
+            </p>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            PT. Mikadata Indonesia
-          </h2>
-          <p className="text-slate-300 text-xs sm:text-sm mt-1">
-            Hubungi tim admissions, partnership, & corporate training kami.
-          </p>
+          <button 
+            onClick={onClose}
+            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-red-600/90 hover:bg-red-600 text-white font-bold text-xs transition-colors shadow-sm cursor-pointer shrink-0 ml-2"
+            aria-label="Tutup Menu Kontak"
+          >
+            <X className="w-4 h-4" />
+            <span>Tutup</span>
+          </button>
         </div>
 
-        {/* Modal Content Body */}
-        <div className="p-6 sm:p-8 space-y-6">
+        {/* Modal Content Body - Scrollable */}
+        <div className="p-5 sm:p-6 space-y-6 overflow-y-auto flex-1">
           
           {/* Quick Contact Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -271,6 +280,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
           </div>
 
+        </div>
+
+        {/* Modal Footer - Pinned at bottom */}
+        <div className="px-5 py-3.5 bg-slate-100 border-t border-slate-200 shrink-0 flex items-center justify-between text-xs text-slate-600">
+          <span className="font-medium hidden sm:inline">PT. Mikadata Indonesia — Bekasi</span>
+          <button
+            onClick={onClose}
+            className="w-full sm:w-auto px-5 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl transition-colors flex items-center justify-center space-x-2 shadow-xs cursor-pointer ml-auto"
+          >
+            <X className="w-4 h-4 text-red-400" />
+            <span>Tutup Jendela</span>
+          </button>
         </div>
 
       </div>
