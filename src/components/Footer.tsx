@@ -4,9 +4,10 @@ import { Code2, MapPin, Phone, Mail, ShieldCheck, Heart } from 'lucide-react';
 interface FooterProps {
   setActiveTab: (tab: 'home' | 'programs' | 'isa' | 'register') => void;
   onOpenRegister: () => void;
+  onOpenContact?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenRegister }) => {
+export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenRegister, onOpenContact }) => {
   return (
     <footer className="bg-white text-slate-600 text-xs border-t border-slate-200 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -81,21 +82,32 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenRegister }) 
             </ul>
           </div>
 
-          {/* Campus Locations */}
+          {/* Contact & Campus Locations */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Lokasi Kampus</h4>
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Hubungi Kami</h4>
             <div className="space-y-2 text-slate-600">
-              <div className="flex items-start space-x-2">
-                <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                <span>Kampus Kebayoran Lama, Jakarta Selatan</span>
+              <div className="font-bold text-slate-900 text-xs">
+                PT. Mikadata Indonesia
               </div>
-              <div className="flex items-start space-x-2">
-                <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                <span>Kampus BSD Green Office Park, Tangerang</span>
-              </div>
-              <div className="flex items-start space-x-2">
-                <Phone className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Admissions: (021) 2277-7888</span>
+              <a 
+                href="https://wa.me/6287761131606" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center space-x-2 text-emerald-700 hover:text-emerald-800 font-bold transition-colors"
+              >
+                <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>HP / WA: 0877-6113-1606</span>
+              </a>
+              <a 
+                href="mailto:mikadata.id@gmail.com" 
+                className="flex items-center space-x-2 text-red-600 hover:text-red-700 font-medium transition-colors break-all"
+              >
+                <Mail className="w-4 h-4 text-red-600 shrink-0" />
+                <span>mikadata.id@gmail.com</span>
+              </a>
+              <div className="flex items-start space-x-2 text-slate-500 pt-1">
+                <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                <span>Alamanda C12 Kompas Tambun, Bekasi</span>
               </div>
             </div>
           </div>

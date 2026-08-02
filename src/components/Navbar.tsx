@@ -9,7 +9,8 @@ import {
   X, 
   ChevronRight,
   BookOpenCheck,
-  Bot
+  Bot,
+  Phone
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -17,13 +18,15 @@ interface NavbarProps {
   setActiveTab: (tab: 'home' | 'programs' | 'isa' | 'register') => void;
   onOpenRegister: (programId?: string) => void;
   onOpenAiAdvisor: () => void;
+  onOpenContact: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
   onOpenRegister,
-  onOpenAiAdvisor
+  onOpenAiAdvisor,
+  onOpenContact
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -82,6 +85,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Calculator className="w-4 h-4 text-emerald-600" />
               <span>Pay After Placement (ISA)</span>
+            </button>
+
+            <button
+              onClick={onOpenContact}
+              className="h-16 flex items-center space-x-1.5 text-slate-600 hover:text-red-600 font-medium transition-colors"
+            >
+              <Phone className="w-4 h-4 text-red-600" />
+              <span>Kontak</span>
             </button>
           </nav>
 
@@ -144,6 +155,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <span>Pay After Placement (ISA)</span>
             <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">0% Bayar Awal</span>
+          </button>
+          <button
+            onClick={() => { onOpenContact(); setMobileMenuOpen(false); }}
+            className="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center space-x-2"
+          >
+            <Phone className="w-4 h-4 text-red-600" />
+            <span>Kontak (PT. Mikadata Indonesia)</span>
           </button>
           
           <div className="pt-2">

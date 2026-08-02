@@ -11,6 +11,7 @@ import { AlumniTestimonials } from './components/AlumniTestimonials';
 import { FaqSupport } from './components/FaqSupport';
 import { RegistrationModal } from './components/RegistrationModal';
 import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
+import { ContactModal } from './components/ContactModal';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
   const [isRegisterModalOpen, setIsRegisterModalOpen] = useState<boolean>(false);
   const [selectedRegisterProgramId, setSelectedRegisterProgramId] = useState<string>('ai-manufacture');
   const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState<boolean>(false);
+  const [isContactModalOpen, setIsContactModalOpen] = useState<boolean>(false);
 
   const handleOpenRegister = (programId?: string) => {
     if (programId) {
@@ -45,6 +47,7 @@ export default function App() {
         setActiveTab={setActiveTab}
         onOpenRegister={handleOpenRegister}
         onOpenAiAdvisor={() => setIsAiAdvisorOpen(true)}
+        onOpenContact={() => setIsContactModalOpen(true)}
       />
 
       {/* Main Body Views */}
@@ -98,6 +101,7 @@ export default function App() {
       <Footer
         setActiveTab={setActiveTab}
         onOpenRegister={handleOpenRegister}
+        onOpenContact={() => setIsContactModalOpen(true)}
       />
 
       {/* Interactive Registration Wizard Modal */}
@@ -108,6 +112,12 @@ export default function App() {
           onSuccessGoToDashboard={() => setActiveTab('home')}
         />
       )}
+
+      {/* Official Company Contact Modal */}
+      <ContactModal
+        isOpen={isContactModalOpen}
+        onClose={() => setIsContactModalOpen(false)}
+      />
 
       {/* AI Career & Coding Assistant Drawer */}
       <AiAdvisorDrawer
